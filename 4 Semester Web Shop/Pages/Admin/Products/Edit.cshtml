@@ -1,0 +1,46 @@
+@page "{id:int}"
+@model _4_Semester_Web_Shop.Pages.Admin.Products.EditModel
+@{
+    ViewData["Title"] = $"Edit product #{Model.ProductId}";
+}
+
+<h1 class="mb-4">Edit product #@Model.ProductId</h1>
+
+<div class="row">
+    <div class="col-md-6">
+        <form method="post" asp-route-id="@Model.ProductId">
+            <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+
+            <div class="mb-3">
+                <label asp-for="Input.Name" class="form-label"></label>
+                <input asp-for="Input.Name" class="form-control" />
+                <span asp-validation-for="Input.Name" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Input.Description" class="form-label"></label>
+                <textarea asp-for="Input.Description" class="form-control" rows="4"></textarea>
+                <span asp-validation-for="Input.Description" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Input.Price" class="form-label"></label>
+                <input asp-for="Input.Price" type="number" step="0.01" min="0" class="form-control" />
+                <span asp-validation-for="Input.Price" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Input.StockQuantity" class="form-label"></label>
+                <input asp-for="Input.StockQuantity" type="number" step="1" min="0" class="form-control" />
+                <span asp-validation-for="Input.StockQuantity" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Save changes</button>
+            <a asp-page="Index" class="btn btn-outline-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

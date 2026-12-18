@@ -1,0 +1,72 @@
+@page "{id:int}"
+@using _4_Semester_Web_Shop.Extensions
+@model _4_Semester_Web_Shop.Pages.Products.DetailsModel
+@{
+    var product = Model.Product!;
+    ViewData["Title"] = product.Name;
+    var maxQuantity = Math.Min(product.StockQuantity, 99);
+}
+
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a asp-page="/Index">Store</a></li>
+        <li class="breadcrumb-item active" aria-current="page">@product.Name</li>
+    </ol>
+</nav>
+
+@if (!string.IsNullOrEmpty(Model.StatusMessage))
+{
+    <div class="alert alert-success" role="status">
+        @Model.StatusMessage <a asp-page="/Cart" class="alert-link">View cart</a>
+    </div>
+}
+@if (!string.IsNullOrEmpty(Model.ErrorMessage))
+{
+    <div class="alert alert-danger" role="alert">@Model.ErrorMessage</div>
+}
+
+<div class="row g-4">
+    <div class="col-md-5">
+        <div class="bg-light d-flex align-items-center justify-content-center text-secondary rounded"
+             style="height: 320px;">
+            No image
+        </div>
+    </div>
+
+    <div class="col-md-7">
+        <h1>@product.Name</h1>
+        <p class="fs-3 fw-bold">@product.Price.ToPrice()</p>
+
+        @if (product.StockQuantity < 1)
+        {
+            <p><span class="badge bg-secondary">Out of stock</span></p>
+        }
+        else if (product.StockQuantity <= 5)
+        {
+            <p class="text-danger">Only @product.StockQuantity left in stock</p>
+        }
+        else
+        {
+            <p class="text-success">In stock</p>
+        }
+
+        @if (!string.IsNullOrWhiteSpace(product.Description))
+        {
+            <h2 class="h5">Description</h2>
+            @* Razor HTML-encodes the text; white-space keeps the line breaks the admin typed. *@
+            <p style="white-space: pre-line;">@product.Description</p>
+        }
+
+        <form method="post" asp-page-handler="AddToCart" asp-route-id="@product.Id" class="d-flex align-items-end gap-3 mt-4">
+            <div>
+                <label for="quantity" class="form-label">Quantity</label>
+                <input id="quantity" name="quantity" type="number" value="1"
+                       min="1" max="@maxQuantity" class="form-control" style="width: 100px;"
+                       disabled="@(product.StockQuantity < 1)" />
+            </div>
+            <button type="submit" class="btn btn-primary" disabled="@(product.StockQuantity < 1)">Add to cart</button>
+        </form>
+
+        <p class="mt-4"><a asp-page="/Index">&larr; Back to the store</a></p>
+    </div>
+</div>

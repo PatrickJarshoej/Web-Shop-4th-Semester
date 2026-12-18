@@ -1,0 +1,108 @@
+@page
+@using _4_Semester_Web_Shop.Extensions
+@model _4_Semester_Web_Shop.Pages.Account.ProfileModel
+@{
+    ViewData["Title"] = "My profile";
+    var profile = Model.Profile!;
+}
+
+<h1 class="mb-4">My profile</h1>
+
+<div class="row g-4">
+    <div class="col-lg-4">
+        <div class="card mb-4">
+            <div class="card-body">
+                <h2 class="h5 card-title">Account</h2>
+                <dl class="row mb-0">
+                    <dt class="col-5">Username</dt>
+                    <dd class="col-7">@profile.Username</dd>
+                    <dt class="col-5">Email</dt>
+                    <dd class="col-7 text-break">@profile.Email</dd>
+                    <dt class="col-5">Member since</dt>
+                    <dd class="col-7">@profile.CreatedAt.ToLocalTime().ToString("d")</dd>
+                </dl>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-body">
+                <h2 class="h5 card-title">Change password</h2>
+
+                @* Anti-forgery token is added automatically by the form tag helper. *@
+                <form method="post" asp-page-handler="ChangePassword">
+                    <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+                    <input type="text" name="username" value="@profile.Username" autocomplete="username" hidden readonly />
+
+                    <div class="mb-3">
+                        <label asp-for="Input.CurrentPassword" class="form-label"></label>
+                        <input asp-for="Input.CurrentPassword" class="form-control" autocomplete="current-password" />
+                        <span asp-validation-for="Input.CurrentPassword" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Input.NewPassword" class="form-label"></label>
+                        <input asp-for="Input.NewPassword" class="form-control" autocomplete="new-password" />
+                        <span asp-validation-for="Input.NewPassword" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Input.ConfirmNewPassword" class="form-label"></label>
+                        <input asp-for="Input.ConfirmNewPassword" class="form-control" autocomplete="new-password" />
+                        <span asp-validation-for="Input.ConfirmNewPassword" class="text-danger"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Change password</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-8">
+        <h2 class="h5">Order history</h2>
+
+        @if (Model.Orders.Count == 0)
+        {
+            <p class="text-muted">You have not placed any orders yet.</p>
+            <a asp-page="/Index" class="btn btn-primary">Start shopping</a>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead>
+                        <tr>
+                            <th>Order</th>
+                            <th>Date</th>
+                            <th class="text-end">Items</th>
+                            <th class="text-end">Total</th>
+                            <th>Status</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var order in Model.Orders)
+                        {
+                            <tr>
+                                <td>#@order.Id</td>
+                                <td>@order.OrderDate.ToLocalTime().ToString("g")</td>
+                                <td class="text-end">@order.ItemCount</td>
+                                <td class="text-end">@order.TotalAmount.ToPrice()</td>
+                                <td>
+                                    <span class="badge @(order.Status == "Paid" ? "bg-success" : "bg-secondary")">@order.Status</span>
+                                </td>
+                                <td class="text-end">
+                                    <a asp-page="/Orders/Receipt" asp-route-id="@order.Id"
+                                       class="btn btn-outline-secondary btn-sm">View receipt</a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

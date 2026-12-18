@@ -5,6 +5,11 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>_4_Semester_Web_Shop</RootNamespace>
+    <UserSecretsId>5f3ee9f4-c6e4-44ea-9eb7-7913337db1c0</UserSecretsId>
   </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\4th_Semester_Lib\4th_Semester_Lib.csproj" />
+  </ItemGroup>
 
 </Project>
